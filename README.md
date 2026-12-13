@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+Pasifik Fitnes — Seguimiento de Entrenamientos
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web desarrollada en React para la Evaluación Sumativa 3 (Semana 8) de la asignatura Desarrollo Frontend II (PFY2202) en Duoc UC. Permite explorar, filtrar, registrar y hacer seguimiento de planes de entrenamiento, integrando servicios simulados REST y GraphQL mediante MSW, junto con pruebas unitarias (Jest + React Testing Library), pruebas End-to-End (Cypress) y control de calidad con ESLint.
 
-## Available Scripts
+Funcionalidades Principales
 
-In the project directory, you can run:
+Listado de entrenamientos (API REST mock): Consulta GET /api/workouts para mostrar título, duración y categoría de cada plan.
 
-### `npm start`
+Registro de nuevos planes (API REST mock): Formulario validado que envía POST /api/workouts para incorporar nuevos entrenamientos.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Seguimiento y filtrado: Permite filtrar planes por categoría (Todos, Cardio, Fuerza, Movilidad) y marcar/desmarcar entrenamientos como completados con contador en tiempo real.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Detalle de entrenamiento (API GraphQL mock): Consulta GetWorkoutDetails con Apollo Client para mostrar ejercicios específicos, series/repeticiones y calorías estimadas, incluyendo manejo de estados de carga y error.
 
-### `npm test`
+Tecnologías Utilizadas
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React (Create React App) y React Router DOM v6
 
-### `npm run build`
+Apollo Client + GraphQL
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Mock Service Worker (MSW v2) para simular endpoints REST y GraphQL
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Jest y React Testing Library (RTL) para pruebas unitarias y cobertura
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Cypress para pruebas End-to-End (E2E)
 
-### `npm run eject`
+ESLint (react-app, react-app/jest y reglas personalizadas en package.json)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Estructura del Proyecto
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+├── cypress/
+│   └── e2e/
+│       └── fitness.cy.js       # 5 pruebas E2E de flujos completos
+├── public/
+│   └── mockServiceWorker.js    # Service Worker de MSW
+├── src/
+│   ├── mocks/
+│   │   ├── browser.js          # Configuración del worker de MSW
+│   │   └── handlers.js         # Mocks REST (GET/POST) y GraphQL
+│   ├── App.js                  # Enrutamiento y navegación principal
+│   ├── App.test.js             # Pruebas unitarias de App
+│   ├── WorkoutList.js          # Listado, filtros, seguimiento y registro
+│   ├── WorkoutList.test.js     # Pruebas unitarias de WorkoutList
+│   ├── WorkoutDetail.js        # Detalle GraphQL (ejercicios y calorías)
+│   ├── WorkoutDetail.test.js   # Pruebas unitarias de WorkoutDetail
+│   ├── index.js                # Inicialización de MSW y ApolloProvider
+│   └── index.css               # Estilos y paleta de colores Pasifik Fitnes
+└── package.json                # Dependencias, configuración de ESLint y Jest
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Instalación y Ejecución
 
-## Learn More
+1. Instalar dependencias
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+npm install
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+2. Iniciar la aplicación en modo desarrollo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+npm start
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+La aplicación quedará disponible en http://localhost:3000.
 
-### Making a Progressive Web App
+3. Ejecutar pruebas unitarias y reporte de cobertura (Jest + RTL)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+npm test -- --coverage --watchAll=false
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Suites ejecutadas: 3 (App.test.js, WorkoutList.test.js, WorkoutDetail.test.js) — 11 pruebas aprobadas.
 
-### Deployment
+Cobertura alcanzada: 100% en Sentencias (% Stmts), Ramas (% Branch), Funciones (% Funcs) y Líneas (% Lines).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+4. Ejecutar pruebas End-to-End (Cypress)
 
-### `npm run build` fails to minify
+Con el servidor corriendo en una terminal (npm start), abre una segunda terminal y ejecuta:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+npx cypress open
+
+
+Selecciona E2E Testing, elige el navegador y ejecuta el archivo cypress/e2e/fitness.cy.js (5 pruebas E2E cubriendo carga inicial REST, filtrado y seguimiento, detalle GraphQL, manejo de errores GraphQL y registro mediante formulario).
+
+Autor
+
+René Alfredo Alfaro Ramírez
+
+Desarrollo Frontend II (PFY2202) — Duoc UC Online
